@@ -55,52 +55,46 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <!-- Right-aligned items -->
-            {{--            <ul class="navbar-nav me-auto mb-2 mb-lg-0">--}}
-            {{--                <li class="nav-item dropdown {{ request()->routeIs('students.*') ? 'active' : '' }}">--}}
-            {{--                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"--}}
-            {{--                       aria-expanded="false">--}}
-            {{--                        شؤون التلاميذ--}}
-            {{--                    </a>--}}
-            {{--                    <ul class="dropdown-menu dropdown-menu-dark">--}}
-            {{--                        <li><a class="dropdown-item" href="{{ route('students.index') }}">قائمة التلاميذ</a></li>--}}
-            {{--                        <li><a class="dropdown-item" href="{{ route('sections.index') }}">الأقسام</a></li>--}}
-            {{--                        <li><a class="dropdown-item" href="{{ route('levels.index') }}">المستويات</a></li>--}}
-            {{--                    </ul>--}}
-            {{--                </li>--}}
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        المعطيات العامة
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">المستويات</a></li>
+                        <li><a class="dropdown-item" href="#">الاساتذة</a></li>
+                        <li><a class="dropdown-item" href="#">المواد</a></li>
+                        <li><a class="dropdown-item" href="#">القاعات</a></li>
+                        <li><a class="dropdown-item" href="#">رزنامة الاسبوع المغلق</a></li>
+                        <li><a class="dropdown-item" href="#">التوزيع البيداغوجي</a></li>
+                    </ul>
+                </li>
+            </ul>
 
-            {{--                <li class="nav-item">--}}
-            {{--                    <a class="nav-link {{ request()->routeIs('employees.*') ? 'active' : '' }}"--}}
-            {{--                       href="">الموظفين و العملة</a>--}}
-            {{--                </li>--}}
-            {{--                <li class="nav-item">--}}
-            {{--                    <a class="nav-link {{ request()->routeIs('general-expenses.*') ? 'active' : '' }}"--}}
-            {{--                       href="">المصاريف</a>--}}
-            {{--                </li>--}}
-            {{--            </ul>--}}
-
-            {{--            <!-- Left-aligned items -->--}}
-            {{--            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">--}}
-            {{--                <!-- Dropdown account menu -->--}}
-            {{--                <li class="nav-item dropdown">--}}
-            {{--                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"--}}
-            {{--                       aria-expanded="false">--}}
-            {{--                        <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}--}}
-            {{--                    </a>--}}
-            {{--                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">--}}
-            {{--                        <li><a class="dropdown-item" href="{{ route('profile.show') }}">معلومات الحساب</a></li>--}}
-            {{--                        <li><a class="dropdown-item" href="{{ route('password.change') }}">كلمة المرور</a></li>--}}
-            {{--                        <li>--}}
-            {{--                            <hr class="dropdown-divider">--}}
-            {{--                        </li>--}}
-            {{--                        <li>--}}
-            {{--                            <form action="{{ route('logout') }}" method="POST" class="m-0">--}}
-            {{--                                @csrf--}}
-            {{--                                <button type="submit" class="dropdown-item">الخروج</button>--}}
-            {{--                            </form>--}}
-            {{--                        </li>--}}
-            {{--                    </ul>--}}
-            {{--                </li>--}}
-            {{--            </ul>--}}
+            <!-- Left-aligned items -->
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <!-- Dropdown account menu -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="{{ route('profile.show') }}">معلومات الحساب</a></li>
+                        <li><a class="dropdown-item" href="{{ route('password.change') }}">كلمة المرور</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                @csrf
+                                <button type="submit" class="dropdown-item">الخروج</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </div>
 
     </div>
