@@ -7,61 +7,61 @@ use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
-    // Display a paginated list of levels
     public function index()
     {
-        $levels = Level::orderBy('id', 'desc')->paginate(10);
+        $levels = Level::latest()->paginate(10);
         return view('levels.index', compact('levels'));
     }
 
-    // Show the form to create a new level
     public function create()
     {
         return view('levels.create');
     }
 
-    // Store a new level
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $validated = $request->validate([
+            'code' => 'required|string|max:255|unique:levels,code',
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'is_active' => 'sometimes|boolean',
+            'is_active' => 'boolean',
         ]);
 
-        // Handle checkbox (store true/false)
-        $data['is_active'] = $request->has('is_active');
+        $validated['is_active'] = $request->has('is_active');
 
-        Level::create($data);
+        Level::create($validated);
 
         return redirect()->route('levels.index')
             ->with('success', 'تم إضافة المستوى بنجاح');
     }
 
-    // Show a level edit form
+    public function show(Level $level)
+    {
+        return view('levels.show', compact('level'));
+    }
+
     public function edit(Level $level)
     {
         return view('levels.edit', compact('level'));
     }
 
-    // Update an existing level
     public function update(Request $request, Level $level)
     {
-        $data = $request->validate([
+        $validated = $request->validate([
+            'code' => 'required|string|max:255|unique:levels,code,' . $level->id,
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'is_active' => 'sometimes|boolean',
+            'is_active' => 'boolean',
         ]);
 
-        $data['is_active'] = $request->has('is_active');
+        $validated['is_active'] = $request->has('is_active');
 
-        $level->update($data);
+        $level->update($validated);
 
         return redirect()->route('levels.index')
-            ->with('success', 'تم تعديل المستوى بنجاح');
+            ->with('success', 'تم تحديث المستوى بنجاح');
     }
 
-    // Delete a level
     public function destroy(Level $level)
     {
         $level->delete();

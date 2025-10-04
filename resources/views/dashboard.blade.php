@@ -8,19 +8,22 @@
 @php
 $entities = [
 'المستويات' => $levels,
-'المعلمين' => $teachers,
+'الأساتذة' => $teachers,
 'القاعات' => $rooms,
 'المواد' => $subjects,
-'الجداول الأسبوعية' => $weekCalendars,
+'الجداول الأسبوعية' => $blockedWeeks,
+'الجداول الدراسية' => $schedules, {{-- new --}}
 ];
 
-$colors = ['primary','success','warning','danger','info'];
+$colors = ['primary','success','warning','danger','info','secondary'];
+
 $links = [
 route('levels.index'),
 route('teachers.index'),
 route('rooms.index'),
 route('subjects.index'),
-route('week-calendars.index'),
+route('blocked-weeks.index'),
+route('schedules.index'), {{-- new --}}
 ];
 @endphp
 

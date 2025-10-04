@@ -9,7 +9,7 @@ class TeacherController extends Controller
 {
     public function index()
     {
-        $teachers = Teacher::paginate(10);
+        $teachers = Teacher::latest()->paginate(10);
         return view('teachers.index', compact('teachers'));
     }
 
@@ -20,20 +20,25 @@ class TeacherController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $validated = $request->validate([
+            'uid' => 'required|string|max:50|unique:teachers,uid',
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255',
+            'email' => 'required|email|unique:teachers,email',
             'phone' => 'nullable|string|max:20',
             'specialty' => 'nullable|string|max:255',
-            'is_active' => 'sometimes|boolean',
+            'grade' => 'nullable|string|max:255',
+            'is_active' => 'boolean'
         ]);
 
-        // Fix for checkbox: if not checked, set false
-        $data['is_active'] = $request->has('is_active');
+        Teacher::create($validated);
 
-        Teacher::create($data);
+        return redirect()->route('teachers.index')
+            ->with('success', 'تم إضافة الأستاذ بنجاح');
+    }
 
-        return redirect()->route('teachers.index')->with('success', 'تم إضافة المعلم بنجاح!');
+    public function show(Teacher $teacher)
+    {
+        return view('teachers.show', compact('teacher'));
     }
 
     public function edit(Teacher $teacher)
@@ -43,30 +48,27 @@ class TeacherController extends Controller
 
     public function update(Request $request, Teacher $teacher)
     {
-        // Validate the input
-        $data = $request->validate([
+        $validated = $request->validate([
+            'uid' => 'required|string|max:50|unique:teachers,uid,' . $teacher->id,
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255',
+            'email' => 'required|email|unique:teachers,email,' . $teacher->id,
             'phone' => 'nullable|string|max:20',
             'specialty' => 'nullable|string|max:255',
-            'is_active' => 'sometimes|boolean', // checkbox
+            'grade' => 'nullable|string|max:255',
+            'is_active' => 'boolean'
         ]);
 
-        // Handle checkbox if unchecked
-        $data['is_active'] = $request->has('is_active');
+        $teacher->update($validated);
 
-        // Update the teacher
-        $teacher->update($data);
-
-        // Redirect with success message
         return redirect()->route('teachers.index')
-            ->with('success', 'تم تحديث المعلم بنجاح!');
+            ->with('success', 'تم تحديث الأستاذ بنجاح');
     }
-
 
     public function destroy(Teacher $teacher)
     {
         $teacher->delete();
-        return redirect()->route('teachers.index')->with('success', 'تم حذف المعلم بنجاح');
+
+        return redirect()->route('teachers.index')
+            ->with('success', 'تم حذف الأستاذ بنجاح');
     }
 }

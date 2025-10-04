@@ -14,6 +14,8 @@ class Subject extends Model
         'code',
         'description',
         'hours',
+        'level_id',
+        'teacher_id',
         'is_active'
     ];
 
@@ -21,13 +23,14 @@ class Subject extends Model
         'is_active' => 'boolean',
         'hours' => 'integer'
     ];
-    public function teacher()
-    {
-        return $this->belongsTo(Teacher::class);
-    }
 
     public function level()
     {
         return $this->belongsTo(Level::class);
+    }
+
+    public function teacher()
+    {
+        return $this->belongsTo(Teacher::class);
     }
 }

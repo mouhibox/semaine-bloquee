@@ -7,7 +7,7 @@
     <div class="col">
         <h2>القاعات</h2>
     </div>
-    <div class="col text-start">
+    <div class="mb-4">
         <a href="{{ route('rooms.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> إضافة قاعة جديدة
         </a>

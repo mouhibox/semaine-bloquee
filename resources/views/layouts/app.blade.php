@@ -99,7 +99,7 @@
                             <li><a class="dropdown-item" href="{{ route('teachers.index') }}">الاساتذة</a></li>
                             <li><a class="dropdown-item" href="{{ route('subjects.index') }}">المواد</a></li>
                             <li><a class="dropdown-item" href="{{ route('rooms.index') }}">القاعات</a></li>
-                            <li><a class="dropdown-item" href="{{ route('week-calendars.index') }}">رزنامة الاسبوع المغلق</a></li>
+                            <li><a class="dropdown-item" href="{{ route('blocked-weeks.index') }}">رزنامة الاسبوع المغلق</a></li>
                             <li><a class="dropdown-item" href="{{ route('pedagogical-distributions.index') }}">التوزيع البيداغوجي</a></li>
                         </ul>
                     </li>

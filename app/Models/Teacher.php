@@ -10,28 +10,16 @@ class Teacher extends Model
     use HasFactory;
 
     protected $fillable = [
+        'uid',
         'name',
         'email',
         'phone',
         'specialty',
+        'grade',
         'is_active'
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
     ];
-
-    // 🔗 Relationships
-
-    // A teacher can teach many subjects
-    public function subjects()
-    {
-        return $this->hasMany(Subject::class);
-    }
-
-    // A teacher may appear in many calendars (e.g., classes scheduled)
-    public function weekCalendars()
-    {
-        return $this->hasMany(WeekCalendar::class);
-    }
 }

@@ -10,21 +10,15 @@ class Level extends Model
     use HasFactory;
 
     protected $fillable = [
+        'code',
         'name',
         'description',
+        'number_of_classes',
         'is_active'
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'number_of_classes' => 'integer'
     ];
-    public function subjects()
-    {
-        return $this->hasMany(Subject::class);
-    }
-
-    public function weekCalendars()
-    {
-        return $this->hasMany(WeekCalendar::class);
-    }
 }
