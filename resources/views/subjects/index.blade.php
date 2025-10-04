@@ -5,13 +5,13 @@
 @section('content')
 <div class="row mb-3">
     <div class="col">
-        <h2>المواد الدراسية</h2>
-    </div>
-    <div class="col text-start">
+        <h2 class="mb-2">المواد الدراسية</h2>
         <a href="{{ route('subjects.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> إضافة مادة جديدة
         </a>
     </div>
+</div>
+
 </div>
 
 @if(session('success'))

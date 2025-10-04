@@ -50,7 +50,12 @@ class ScheduleController extends Controller
 
         Schedule::create($validated);
 
-        return redirect()->route('schedules.index')->with('success', 'Schedule created successfully.');
+        return redirect()->route('schedules.index')->with('success', 'تم إنشاء الجدول بنجاح.');
+    }
+    public function print()
+    {
+        $schedules = Schedule::with(['level', 'subject', 'teacher', 'room'])->get();
+        return view('schedules.print', compact('schedules'));
     }
 
     // Show form to edit a schedule

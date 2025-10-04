@@ -3,11 +3,13 @@
 @section('title', 'إضافة مستوى')
 
 @section('content')
+<i class="fas fa-plus"></i> إضافة مستوى جديد
+
 <div class="card">
     <div class="card-body">
+
         <form action="{{ route('levels.store') }}" method="POST">
             @csrf
-
             <div class="mb-3">
                 <label for="code" class="form-label">الرمز</label>
                 <input type="text" class="form-control @error('code') is-invalid @enderror"

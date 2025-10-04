@@ -12,7 +12,7 @@ $entities = [
 'القاعات' => $rooms,
 'المواد' => $subjects,
 'الجداول الأسبوعية' => $blockedWeeks,
-'الجداول الدراسية' => $schedules, {{-- new --}}
+'الجداول الدراسية' => $schedules, // new
 ];
 
 $colors = ['primary','success','warning','danger','info','secondary'];
@@ -23,8 +23,9 @@ route('teachers.index'),
 route('rooms.index'),
 route('subjects.index'),
 route('blocked-weeks.index'),
-route('schedules.index'), {{-- new --}}
+route('schedules.index'), // new
 ];
+
 @endphp
 
 <div class="row g-3">
@@ -35,10 +36,6 @@ route('schedules.index'), {{-- new --}}
             <div class="card-body">
                 <h5 class="card-title">{{ $name }}</h5>
                 <p class="card-text display-6">{{ $data['total'] }}</p>
-                <p class="mb-1">
-                    <span class="badge bg-light text-dark">نشط: {{ $data['active'] }}</span>
-                    <span class="badge bg-light text-dark">غير نشط: {{ $data['inactive'] }}</span>
-                </p>
                 <a href="{{ $links[$i] }}" class="btn btn-light btn-sm">عرض الكل</a>
             </div>
         </div>

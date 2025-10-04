@@ -17,6 +17,7 @@ use App\Http\Controllers\BlockedWeekController;
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/schedules/print', [ScheduleController::class, 'print'])->name('schedules.print');
 
 Route::get('/password/reset', [AuthController::class, 'showResetForm'])->name('password.request');
 Route::post('/password/email', [AuthController::class, 'sendResetLink'])->name('password.email');
