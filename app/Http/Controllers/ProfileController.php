@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Institution;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -11,7 +12,9 @@ class ProfileController extends Controller
     public function show()
     {
         $user = Auth::user();
-        return view('profile.show', compact('user'));
+        $institution = Institution::latest()->first();
+
+        return view('profile.show', compact('user', 'institution'));
     }
 
     // عرض نموذج تغيير كلمة المرور أثناء تسجيل الدخول

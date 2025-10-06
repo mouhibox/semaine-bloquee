@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Institution;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -25,5 +26,13 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        Institution::firstOrCreate([
+            'ministry' => 'وزارة التربية',
+            'regional_delegation' => 'المندوبية الجهوية بأريانة',
+            'city' => 'تونس',
+            'institution_name' => 'المدرسة الإعدادية حي المهرجان',
+            'director_name' => 'فتحي بن علي',
+            'academic_year' => '2024 / 2025',
+        ]);
     }
 }

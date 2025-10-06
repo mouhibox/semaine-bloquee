@@ -20,7 +20,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <style>
         body {
@@ -29,6 +30,23 @@
             display: flex;
             flex-direction: column;
         }
+
+        /*input[type="date"] {*/
+        /*    direction: rtl; !* optional for Arabic/Hebrew *!*/
+        /*    text-align: right; !* aligns text to the right *!*/
+        /*}*/
+
+        /*input[type="date"]::-webkit-calendar-picker-indicator {*/
+        /*    display: none;*/
+        /*}*/
+
+        /*input[type="date"]::after {*/
+        /*    content: "\1F4C5"; !* Unicode calendar *!*/
+        /*    position: absolute;*/
+        /*    top: 25%;*/
+        /*    left: 5px;*/
+        /*    right: auto;*/
+        /*}*/
 
         main {
             flex: 1;
@@ -73,79 +91,81 @@
 
 <body class="bg-light">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ route('dashboard') }}">
-                منظومة الأسبوع المغلق
-            </a>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ route('dashboard') }}">
+            منظومة الأسبوع المغلق
+        </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                 aria-label="تبديل القائمة">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <!-- Right-aligned items -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            المعطيات العامة
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('levels.index') }}">المستويات</a></li>
-                            <li><a class="dropdown-item" href="{{ route('teachers.index') }}">الاساتذة</a></li>
-                            <li><a class="dropdown-item" href="{{ route('subjects.index') }}">المواد</a></li>
-                            <li><a class="dropdown-item" href="{{ route('rooms.index') }}">القاعات</a></li>
-                            <li><a class="dropdown-item" href="{{ route('blocked-weeks.index') }}">رزنامة الاسبوع المغلق</a></li>
-                            <li><a class="dropdown-item" href="{{ route('pedagogical-distributions.index') }}">التوزيع البيداغوجي</a></li>
-                        </ul>
-                    </li>
-                </ul>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Right-aligned items -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        المعطيات العامة
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('levels.index') }}">المستويات</a></li>
+                        <li><a class="dropdown-item" href="{{ route('teachers.index') }}">الاساتذة</a></li>
+                        <li><a class="dropdown-item" href="{{ route('subjects.index') }}">المواد</a></li>
+                        <li><a class="dropdown-item" href="{{ route('rooms.index') }}">القاعات</a></li>
+                        <li><a class="dropdown-item" href="{{ route('blocked-weeks.index') }}">رزنامة الاسبوع المغلق</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ route('pedagogical-distributions.index') }}">التوزيع
+                                البيداغوجي</a></li>
+                    </ul>
+                </li>
+            </ul>
 
-                <!-- Left-aligned items -->
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <!-- Dropdown account menu -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="{{ route('profile.show') }}">معلومات الحساب</a></li>
-                            <li><a class="dropdown-item" href="{{ route('password.change') }}">كلمة المرور</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST" class="m-0">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item">الخروج</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-
+            <!-- Left-aligned items -->
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <!-- Dropdown account menu -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="{{ route('profile.show') }}">معلومات الحساب</a></li>
+                        <li><a class="dropdown-item" href="{{ route('password.change') }}">كلمة المرور</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                @csrf
+                                <button type="submit" class="dropdown-item">الخروج</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </div>
-    </nav>
 
-    <!-- Main Content -->
-    <main class="container py-4">
-        @yield('content')
-    </main>
+    </div>
+</nav>
 
-    <footer class="footer text-center small" style="direction: ltr; padding: 0.25rem 0;">
-        &copy; {{ date('Y') }}
-        <a href="https://abdeljalil.tn/" target="_blank">@Abdeljalil web</a>
-    </footer>
+<!-- Main Content -->
+<main class="container py-4">
+    @yield('content')
+</main>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    @stack('scripts')
+<footer class="footer text-center small" style="direction: ltr; padding: 0.25rem 0;">
+    &copy; {{ date('Y') }}
+    <a href="https://abdeljalil.tn/" target="_blank">@Abdeljalil web</a>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
 </body>
 
 </html>
